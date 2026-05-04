@@ -1,0 +1,23 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.env
+
+# Build artifacts
+build/
+dist/
+pkg/
+
+# Generated files for this project
+index.html
+generate-site.js
+
+# OS-specific
+.DS_Store
+.vscode/
+
+# Logs
+*.log

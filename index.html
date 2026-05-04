@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Talks Event</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #0056b3;
+            text-align: center;
+        }
+        .search-container {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .search-container input[type="text"] {
+            padding: 10px;
+            width: 70%;
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .schedule-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .schedule-item.talk {
+            border-left: 5px solid #007bff;
+        }
+        .schedule-item.break {
+            background-color: #e9ecef;
+            border-left: 5px solid #6c757d;
+        }
+        .schedule-item.transition {
+            background-color: #e2e3e5;
+            border-left: 5px solid #ffc107;
+            font-style: italic;
+            color: #6c757d;
+        }
+        .schedule-item .time {
+            flex: 0 0 120px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        .schedule-item .details {
+            flex-grow: 1;
+        }
+        .schedule-item h3 {
+            margin-top: 0;
+            color: #007bff;
+        }
+        .schedule-item.break h3 {
+            color: #6c757d;
+        }
+        .schedule-item .speakers, .schedule-item .categories {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        .schedule-item .description {
+            font-size: 0.95em;
+        }
+        @media (max-width: 600px) {
+            .schedule-item {
+                flex-direction: column;
+            }
+            .schedule-item .time {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Technical Talks Event</h1>
+        <p style="text-align: center;">Join us for a day of insightful technical discussions!</p>
+
+        <div class="search-container">
+            <input type="text" id="categorySearch" placeholder="Search by category (e.g., AI, JavaScript, Cloud)">
+        </div>
+
+        <div id="schedule">
+            
+                <div class="schedule-item talk" data-categories="ai software engineering">
+                    <div class="time">10:00 AM - 11:00 AM</div>
+                    <div class="details">
+                        <h3>Introduction to AI in Software Engineering</h3>
+                        <p class="speakers">Speakers: Dr. Jane Doe</p>
+                        <p class="categories">Categories: AI, Software Engineering</p>
+                        <p class="description">An overview of how Artificial Intelligence is transforming various aspects of software development, from automated code generation to intelligent testing.</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item transition">
+                    <div class="time">11:00 AM - 11:10 AM</div>
+                    <div class="details">
+                        <p>Transition (10 min)</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item talk" data-categories="javascript web development frameworks">
+                    <div class="time">11:10 AM - 12:10 PM</div>
+                    <div class="details">
+                        <h3>Modern JavaScript Frameworks: A Deep Dive</h3>
+                        <p class="speakers">Speakers: John Smith, Alice Johnson</p>
+                        <p class="categories">Categories: JavaScript, Web Development, Frameworks</p>
+                        <p class="description">Exploring the latest trends and features in popular JavaScript frameworks like React, Vue, and Angular, and how to choose the right one for your project.</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item transition">
+                    <div class="time">12:10 PM - 12:20 PM</div>
+                    <div class="details">
+                        <p>Transition (10 min)</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item talk" data-categories="cloud devops kubernetes">
+                    <div class="time">12:20 PM - 01:20 PM</div>
+                    <div class="details">
+                        <h3>Cloud-Native Architectures with Kubernetes</h3>
+                        <p class="speakers">Speakers: Dr. Emily White</p>
+                        <p class="categories">Categories: Cloud, DevOps, Kubernetes</p>
+                        <p class="description">Best practices for designing and deploying scalable, resilient applications using Kubernetes in a cloud-native environment.</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item break">
+                    <div class="time">01:30 PM - 02:30 PM</div>
+                    <div class="details">
+                        <h3>Lunch Break</h3>
+                        <p>Enjoy your meal!</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item talk" data-categories="security web development">
+                    <div class="time">02:30 PM - 03:30 PM</div>
+                    <div class="details">
+                        <h3>Secure Coding Practices for Web Applications</h3>
+                        <p class="speakers">Speakers: Robert Brown</p>
+                        <p class="categories">Categories: Security, Web Development</p>
+                        <p class="description">Learn essential secure coding techniques to protect your web applications from common vulnerabilities and attacks.</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item transition">
+                    <div class="time">03:30 PM - 03:40 PM</div>
+                    <div class="details">
+                        <p>Transition (10 min)</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item talk" data-categories="data science machine learning">
+                    <div class="time">03:40 PM - 04:40 PM</div>
+                    <div class="details">
+                        <h3>Data Science Workflow: From Data to Deployment</h3>
+                        <p class="speakers">Speakers: Sarah Davis</p>
+                        <p class="categories">Categories: Data Science, Machine Learning</p>
+                        <p class="description">A practical guide to the end-to-end data science workflow, covering data collection, analysis, model building, and deployment.</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item transition">
+                    <div class="time">04:40 PM - 04:50 PM</div>
+                    <div class="details">
+                        <p>Transition (10 min)</p>
+                    </div>
+                </div>
+            
+                <div class="schedule-item talk" data-categories="api backend architecture">
+                    <div class="time">04:50 PM - 05:50 PM</div>
+                    <div class="details">
+                        <h3>Effective API Design and Management</h3>
+                        <p class="speakers">Speakers: Michael Green</p>
+                        <p class="categories">Categories: API, Backend, Architecture</p>
+                        <p class="description">Principles and strategies for designing robust, scalable, and developer-friendly APIs, along with tools for API management.</p>
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+
+    <script>
+        const allTalks = [{"title":"Introduction to AI in Software Engineering","speakers":["Dr. Jane Doe"],"categories":["AI","Software Engineering"],"duration":60,"description":"An overview of how Artificial Intelligence is transforming various aspects of software development, from automated code generation to intelligent testing."},{"title":"Modern JavaScript Frameworks: A Deep Dive","speakers":["John Smith","Alice Johnson"],"categories":["JavaScript","Web Development","Frameworks"],"duration":60,"description":"Exploring the latest trends and features in popular JavaScript frameworks like React, Vue, and Angular, and how to choose the right one for your project."},{"title":"Cloud-Native Architectures with Kubernetes","speakers":["Dr. Emily White"],"categories":["Cloud","DevOps","Kubernetes"],"duration":60,"description":"Best practices for designing and deploying scalable, resilient applications using Kubernetes in a cloud-native environment."},{"title":"Secure Coding Practices for Web Applications","speakers":["Robert Brown"],"categories":["Security","Web Development"],"duration":60,"description":"Learn essential secure coding techniques to protect your web applications from common vulnerabilities and attacks."},{"title":"Data Science Workflow: From Data to Deployment","speakers":["Sarah Davis"],"categories":["Data Science","Machine Learning"],"duration":60,"description":"A practical guide to the end-to-end data science workflow, covering data collection, analysis, model building, and deployment."},{"title":"Effective API Design and Management","speakers":["Michael Green"],"categories":["API","Backend","Architecture"],"duration":60,"description":"Principles and strategies for designing robust, scalable, and developer-friendly APIs, along with tools for API management."}]; // Raw talk data for filtering
+        const scheduleContainer = document.getElementById('schedule');
+        const categorySearchInput = document.getElementById('categorySearch');
+
+        function renderSchedule(filteredTalks = allTalks) {
+            const currentSchedule = [{"type":"talk","title":"Introduction to AI in Software Engineering","speakers":["Dr. Jane Doe"],"categories":["AI","Software Engineering"],"duration":60,"description":"An overview of how Artificial Intelligence is transforming various aspects of software development, from automated code generation to intelligent testing.","startTime":"10:00 AM","endTime":"11:00 AM"},{"type":"transition","title":"Transition","startTime":"11:00 AM","endTime":"11:10 AM","duration":10},{"type":"talk","title":"Modern JavaScript Frameworks: A Deep Dive","speakers":["John Smith","Alice Johnson"],"categories":["JavaScript","Web Development","Frameworks"],"duration":60,"description":"Exploring the latest trends and features in popular JavaScript frameworks like React, Vue, and Angular, and how to choose the right one for your project.","startTime":"11:10 AM","endTime":"12:10 PM"},{"type":"transition","title":"Transition","startTime":"12:10 PM","endTime":"12:20 PM","duration":10},{"type":"talk","title":"Cloud-Native Architectures with Kubernetes","speakers":["Dr. Emily White"],"categories":["Cloud","DevOps","Kubernetes"],"duration":60,"description":"Best practices for designing and deploying scalable, resilient applications using Kubernetes in a cloud-native environment.","startTime":"12:20 PM","endTime":"01:20 PM"},{"type":"break","title":"Lunch Break","startTime":"01:30 PM","endTime":"02:30 PM","duration":60},{"type":"talk","title":"Secure Coding Practices for Web Applications","speakers":["Robert Brown"],"categories":["Security","Web Development"],"duration":60,"description":"Learn essential secure coding techniques to protect your web applications from common vulnerabilities and attacks.","startTime":"02:30 PM","endTime":"03:30 PM"},{"type":"transition","title":"Transition","startTime":"03:30 PM","endTime":"03:40 PM","duration":10},{"type":"talk","title":"Data Science Workflow: From Data to Deployment","speakers":["Sarah Davis"],"categories":["Data Science","Machine Learning"],"duration":60,"description":"A practical guide to the end-to-end data science workflow, covering data collection, analysis, model building, and deployment.","startTime":"03:40 PM","endTime":"04:40 PM"},{"type":"transition","title":"Transition","startTime":"04:40 PM","endTime":"04:50 PM","duration":10},{"type":"talk","title":"Effective API Design and Management","speakers":["Michael Green"],"categories":["API","Backend","Architecture"],"duration":60,"description":"Principles and strategies for designing robust, scalable, and developer-friendly APIs, along with tools for API management.","startTime":"04:50 PM","endTime":"05:50 PM"}]; // Use the generated schedule structure
+            
+            let filteredScheduleHtml = '';
+            currentSchedule.forEach(item => {
+                if (item.type === 'talk') {
+                    const isFiltered = filteredTalks.some(talk => talk.title === item.title);
+                    if (!isFiltered) {
+                        return; // Skip rendering if not in filtered list
+                    }
+                    filteredScheduleHtml +=
+                        '<div class="schedule-item talk" data-categories="' + item.categories.map(c => c.toLowerCase()).join(' ') + '">' +
+                            '<div class="time">' + item.startTime + ' - ' + item.endTime + '</div>' +
+                            '<div class="details">' +
+                                '<h3>' + item.title + '</h3>' +
+                                '<p class="speakers">Speakers: ' + item.speakers.join(', ') + '</p>' +
+                                '<p class="categories">Categories: ' + item.categories.join(', ') + '</p>' +
+                                '<p class="description">' + item.description + '</p>' +
+                            '</div>' +
+                        '</div>';
+                } else {
+                    // Always render breaks and transitions
+                    let extraClass = '';
+                    let detailsContent = '';
+                    if (item.type === 'break') {
+                        extraClass = 'break';
+                        detailsContent = '<p>Enjoy your meal!</p>';
+                    } else if (item.type === 'transition') {
+                        extraClass = 'transition';
+                        detailsContent = '<p>' + item.title + ' (' + item.duration + ' min)</p>';
+                    }
+                    filteredScheduleHtml +=
+                        '<div class="schedule-item ' + extraClass + '">' +
+                            '<div class="time">' + item.startTime + ' - ' + item.endTime + '</div>' +
+                            '<div class="details">' +
+                                '<h3>' + item.title + '</h3>' +
+                                detailsContent +
+                            '</div>' +
+                        '</div>';
+                }
+            });
+
+            scheduleContainer.innerHTML = filteredScheduleHtml;
+        }
+
+        categorySearchInput.addEventListener('keyup', (event) => {
+            const searchTerm = event.target.value.toLowerCase().trim();
+            if (searchTerm === '') {
+                renderSchedule(allTalks); // Show all talks if search term is empty
+                return;
+            }
+
+            const filteredTalks = allTalks.filter(talk => {
+                return talk.categories.some(category => category.toLowerCase().includes(searchTerm));
+            });
+            renderSchedule(filteredTalks);
+        });
+
+        // Initial render
+        renderSchedule();
+    </script>
+</body>
+</html>
+    
